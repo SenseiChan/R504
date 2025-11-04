@@ -1,2 +1,2 @@
 echo "🔍 Running tests (CI mode)..."
-npm run test:ci --silent
+npm run -s test:ci
