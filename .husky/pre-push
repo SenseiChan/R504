@@ -1,2 +1,4 @@
-echo "🔍 Running tests (CI mode)..."
-npm run -s test:ci
+#!/usr/bin/env sh
+. "$(dirname "$0")/_/husky.sh"
+
+npm run test --workspaces
