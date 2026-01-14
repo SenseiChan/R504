@@ -17,18 +17,28 @@ module.exports = {
   },
   extends: [
     'eslint:recommended',
-    'plugin:react/recommended',
-    'plugin:react-hooks/recommended',
     'plugin:import/recommended',
     'plugin:jsx-a11y/recommended',
     'plugin:prettier/recommended'
   ],
-  plugins: ['react', 'react-hooks', 'import', 'jsx-a11y', 'prettier'],
+
+  plugins: ['import', 'jsx-a11y', 'prettier'],
   rules: {
     'react/react-in-jsx-scope': 'off',
     'prettier/prettier': 'warn'
   },
+  // React rules are applied only to non-frontend files to avoid conflicts with CRA
   overrides: [
+    {
+      files: ['**/*.jsx', '**/*.tsx', 'packages/backend/**/*.js'],
+      excludedFiles: 'packages/frontend/**',
+      extends: ['plugin:react/recommended', 'plugin:react-hooks/recommended'],
+      plugins: ['react', 'react-hooks'],
+      rules: {
+        'react/react-in-jsx-scope': 'off'
+      }
+    },
+
     // FRONTEND : JSX avec Babel parser
     {
       files: ['packages/frontend/**/*.{js,jsx}'],
