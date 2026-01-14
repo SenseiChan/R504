@@ -18,7 +18,7 @@
     "test:ci:backend": "cd packages/backend && npx jest --ci --passWithNoTests",
     "test:ci": "npm run test:ci --workspaces",
     "build": "vite build",
-    "lhci": "lhci autorun"
+    "lhci": "npm run build --workspace=frontend && lhci autorun"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
