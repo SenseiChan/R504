@@ -98,6 +98,9 @@ const startServer = async () => {
   }
 };
 
-startServer();
+// Start server only when executed directly (so tests can import the app without starting it)
+if (require.main === module) {
+  startServer();
+}
 
 module.exports = app;

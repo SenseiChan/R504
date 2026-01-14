@@ -1,7 +1,6 @@
 /* eslint-env jest */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import '@testing-library/jest-dom';
 
 // ---- axios mock (CommonJS-friendly)
@@ -22,6 +21,7 @@ jest.mock('axios', () => {
 // ---- react-router-dom mock (léger et stable pour JSDOM)
 jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');
+  const PropTypes = require('prop-types');
 
   const LinkLike = ({ children, ...rest }) => <a {...rest}>{children}</a>;
   LinkLike.propTypes = {
