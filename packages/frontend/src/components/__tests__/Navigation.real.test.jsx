@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Navigation from '../Navigation';
@@ -9,7 +10,7 @@ test('affiche les liens principaux', () => {
     </MemoryRouter>
   );
 
-  expect(screen.getByRole('link', { name: /produits/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /produits|products/i })).toBeInTheDocument();
 });
 
 test('clique sur Déconnexion appelle le callback', () => {

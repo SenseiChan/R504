@@ -1,6 +1,7 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+void App;
+import './styles/tailwind.css';
 import _ from 'lodash';
 import moment from 'moment';
 import 'moment/locale/fr';
