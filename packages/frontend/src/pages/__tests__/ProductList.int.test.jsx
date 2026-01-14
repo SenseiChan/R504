@@ -10,7 +10,7 @@ const PRODUCTS = [
 ];
 
 test('affiche la liste des produits chargés depuis l’API', async () => {
-  axios.get.mockResolvedValueOnce({ data: PRODUCTS });
+  axios.get.mockResolvedValueOnce({ data: { data: PRODUCTS } });
 
   render(
     <MemoryRouter>
@@ -22,11 +22,11 @@ test('affiche la liste des produits chargés depuis l’API', async () => {
     expect(await screen.findByText(new RegExp(p.name, 'i'))).toBeInTheDocument();
   }
 
-  expect(axios.get).toHaveBeenCalledWith(expect.stringMatching(/\/products$/));
+  expect(axios.get).toHaveBeenCalledWith(expect.stringMatching(/\/products$/), expect.any(Object));
 });
 
 test('filtre les produits localement', async () => {
-  axios.get.mockResolvedValueOnce({ data: PRODUCTS });
+  axios.get.mockResolvedValueOnce({ data: { data: PRODUCTS } });
 
   render(
     <MemoryRouter>

@@ -1,6 +1,5 @@
 /* eslint-env jest */
 
-import React from 'react';
 import '@testing-library/jest-dom';
 
 // ---- axios mock (CommonJS-friendly)
@@ -19,7 +18,7 @@ jest.mock('axios', () => {
 });
 
 // ---- react-router-dom mock (léger et stable pour JSDOM)
-jest.mock('react-router-dom', () => {
+/* jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');
   const PropTypes = require('prop-types');
 
@@ -42,7 +41,7 @@ jest.mock('react-router-dom', () => {
     useNavigate: () => () => {},
     useLocation: () => ({ pathname: '/' })
   };
-});
+}); */
 
 // ---- nettoyage global entre les tests
 afterEach(() => {

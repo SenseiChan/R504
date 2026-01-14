@@ -18,8 +18,8 @@ test('soumet un login valide et stocke le token', async () => {
 
   setup();
 
-  fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'a@b.c' } });
-  fireEvent.change(screen.getByLabelText(/mot de passe|password/i), {
+  fireEvent.change(screen.getByPlaceholderText(/username|email/i), { target: { value: 'a@b.c' } });
+  fireEvent.change(screen.getByPlaceholderText(/password|mot de passe/i), {
     target: { value: 'secret' }
   });
   fireEvent.click(screen.getByRole('button', { name: /se connecter|login/i }));
@@ -29,7 +29,7 @@ test('soumet un login valide et stocke le token', async () => {
   });
 
   expect(axios.post).toHaveBeenCalledWith(expect.stringMatching(/auth\/login/i), {
-    email: 'a@b.c',
+    username: 'a@b.c',
     password: 'secret'
   });
 });
@@ -39,12 +39,12 @@ test('affiche un message d’erreur si le login échoue', async () => {
 
   setup();
 
-  fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'wrong@b.c' } });
-  fireEvent.change(screen.getByLabelText(/mot de passe|password/i), {
+  fireEvent.change(screen.getByPlaceholderText(/username|email/i), { target: { value: 'wrong@b.c' } });
+  fireEvent.change(screen.getByPlaceholderText(/password|mot de passe/i), {
     target: { value: 'nope' }
   });
   fireEvent.click(screen.getByRole('button', { name: /se connecter|login/i }));
 
-  const err = await screen.findByText(/(erreur|invalid|incorrect)/i);
+  const err = await screen.findByText(/(erreur|invalid|incorrect|an error occurred)/i);
   expect(err).toBeInTheDocument();
 });

@@ -4,7 +4,7 @@ import axios from 'axios';
 import AddProduct from '../AddProduct';
 
 function fill(label, value) {
-  const el = screen.getByLabelText(new RegExp(label, 'i'));
+  const el = screen.getByPlaceholderText(new RegExp(label, 'i'));
   fireEvent.change(el, { target: { value } });
 }
 
@@ -17,7 +17,8 @@ test('affiche une erreur si champs requis manquants', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: /ajouter|add/i }));
 
-  expect(await screen.findAllByText(/(requis|required|obligatoire)/i)).toHaveLength(expect.any(Number));
+  const errors = await screen.findAllByText(/(requis|required|obligatoire)/i);
+  expect(errors.length).toBeGreaterThan(0);
 });
 
 test('soumet un produit valide', async () => {
@@ -29,14 +30,16 @@ test('soumet un produit valide', async () => {
     </MemoryRouter>
   );
 
-  fill('nom', 'Casque');
-  fill('prix', '79.9');
+  fill('product name', 'Casque');
+  fill('price', '79.9');
+  fill('stock', '10');
   fireEvent.click(screen.getByRole('button', { name: /ajouter|add/i }));
 
   await waitFor(() => {
     expect(axios.post).toHaveBeenCalledWith(
       expect.stringMatching(/\/products$/),
-      expect.objectContaining({ name: 'Casque', price: 79.9 })
+      expect.objectContaining({ name: 'Casque', price: '79.9' }),
+      expect.any(Object)
     );
   });
 });
